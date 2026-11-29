@@ -1,0 +1,56 @@
+# Actualización semanal de locales
+
+Procedimiento que sigue cada viernes la tarea programada de Claude. Busca aperturas, menciones y cierres recientes en las guías y los aplica a `src/data/venues.json`. Al subir a `main`, Vercel publica la app.
+
+## 1. Qué leer
+
+Solo las fuentes de la lista original, y solo lo publicado desde la última ejecución. La fecha está en el primer `##` de `data/CHANGELOG.md`. Antes de abrir un artículo, mira si su URL ya está en `data/seen.json`: si lo está, sáltalo.
+
+| Fuente | Dónde mirar |
+| --- | --- |
+| Le Fooding | lefooding.com: nuevas aperturas y guías de París |
+| Paris by Mouth | parisbymouth.com: nuevos restaurantes y artículos recientes |
+| Do It In Paris | doitinparis.com: novedades de restaurantes, cafés y bares |
+| Time Out París | timeout.fr/paris y timeout.com/paris/en: nuevas aperturas, listas actualizadas |
+| Wallpaper* | wallpaper.com: artículos de viajes sobre París |
+| Monocle | monocle.com: artículos sobre París |
+
+Si una fuente no carga, anótalo en el resumen y sigue con las demás.
+
+## 2. Qué entra
+
+- Locales dentro de París intramuros (arrondissements 1–20) que encajen en el estilo de la lista: «nuevos clásicos», cafés de especialidad, néobistrots, bares de vino natural, cócteles de autor, boulangeries reconocidas.
+- Fuera: cadenas y grupos (por ejemplo Big Mamma), franquicias, locales fuera de París y aperturas que aún no han abierto.
+- **Mención**: un local que ya está en la lista y aparece en un artículo nuevo. Suma 1 a `r`.
+- **Cierre**: solo con confirmación explícita (Time Out «FERMÉ», «closed», «a fermé», o un artículo sobre el cierre). Ante la duda, no lo cierres.
+
+## 3. Cómo rellenar cada local
+
+Busca la dirección exacta en la ficha de la guía. No la saques de Google Maps. Si no aparece, deja `d` vacío.
+
+| Campo | Valor |
+| --- | --- |
+| `n` | Nombre como lo escribe el local |
+| `a` | Arrondissement (número) |
+| `d` | Dirección: `12 rue Oberkampf`, `5 bis passage …`, `80 bd …` |
+| `t` | Uno de: Restaurante, Bistró, Bistró clásico, Neobistró, Cocina de autor, Alta cocina, Brasserie, Bouillon, Street food, Pizzería, Crêperie, Café, Café-bistró, Café histórico, Néocafé, Salón de té, Panadería, Pastelería, Panadería / mercado, Mercado, Bar, Bar de vinos, Bar de cócteles, Bar de hotel, Bar-café, Rooftop, Club |
+| `p` | €, €€, €€€ o €€€€ (añade ` (aprox.)` si lo estimas) |
+| `w` | Por qué es conocido: una frase en español, de 140 caracteres como máximo, con lo concreto (chef, plato, ambiente) |
+| `g` | Comida, Bebida, Café (separados por «, ») |
+| `cf` | Si es Café: Para sentarse, Para llevar, Con dulces |
+| `co` | Si es Comida: Francesa, Asiática, Italiana, Para compartir, Rápido / barato, Mediterránea, Latina, Vegetariana, Otras cocinas |
+| `be` | Si es Bebida: Vino, Cócteles, Cerveza, Música / salir |
+| `lv` | Precio por persona: Barato (menos de 15 €), Medio (15–45 €), Caro (más de 45 €) |
+| `lc` | Solo cafés: Barato (menos de 10 €), Medio (10–15 €), Caro (más de 15 €) |
+| `r` | 1 |
+
+Los campos de subtipo que no correspondan van como `""`.
+
+## 4. Aplicar
+
+1. Escribe `changes.json` en la raíz del repo, con el formato que describe `scripts/update_venues.py`. Incluye en `seen` todas las URLs leídas, también las que no aportaron nada.
+2. Ejecuta `python3 scripts/update_venues.py changes.json --dry-run` y corrige lo que salga en «No aplicado».
+3. Ejecuta `python3 scripts/update_venues.py changes.json` y borra `changes.json`.
+4. Haz commit en `main` con el mensaje `Actualización semanal AAAA-MM-DD: N nuevos, M cierres` y haz push.
+
+Si no hay nada nuevo, ejecuta igualmente el paso 3 con `add`, `mention` y `close` vacíos. Así queda constancia en `data/CHANGELOG.md` y las URLs pasan a `seen.json`.

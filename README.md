@@ -38,12 +38,19 @@ Campos de cada local: `n` nombre, `a` arrondissement, `d` dirección, `t` tipo, 
 
 ### Coordenadas
 
-Las coordenadas salen de la [Base Adresse Nationale](https://adresse.data.gouv.fr), la base oficial de direcciones de Francia (licencia abierta). Para recalcularlas tras añadir o cambiar direcciones:
+Las coordenadas salen de la [Base Adresse Nationale](https://adresse.data.gouv.fr), la base oficial de direcciones de Francia (licencia abierta). La copia de París está en `data/ban/adresses-75.csv.gz`, así que se calculan sin conexión. Para recalcularlas todas:
 
 ```bash
-curl -LO https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-75.csv.gz
-python3 scripts/geocode.py adresses-75.csv.gz src/data/venues.json
+python3 scripts/geocode.py
 ```
+
+### Actualización semanal
+
+Cada viernes a mediodía, una tarea programada de Claude revisa las guías (Le Fooding, Paris by Mouth, Do It In Paris, Time Out, Wallpaper*, Monocle), añade aperturas, suma menciones y retira cierres confirmados. Después sube los cambios a `main`, y Vercel publica la app.
+
+- El procedimiento está en [`scripts/WEEKLY.md`](scripts/WEEKLY.md).
+- `scripts/update_venues.py` valida los cambios, calcula las coordenadas y aplica todo.
+- El historial está en [`data/CHANGELOG.md`](data/CHANGELOG.md), los locales cerrados en `data/closed.json` y los artículos ya leídos en `data/seen.json`.
 
 Los locales sin coordenadas solo aparecen cuando se elige su mismo arrondissement.
 
