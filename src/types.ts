@@ -12,8 +12,10 @@ export interface Venue {
   t: string
   /** price as shown, e.g. "€€" or "€€ (aprox.)" */
   p: string
-  /** why it is known (Spanish) */
+  /** one-line description: Spanish, French, English */
   w: string
+  wf: string
+  we: string
   /** categories it belongs to, comma separated: Café, Comida, Bebida */
   g: string
   /** café subtypes */

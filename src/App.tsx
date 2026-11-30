@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ParisMap } from './ParisMap'
-import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, districtAt, levelOf, mapsUrl, search } from './logic'
+import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, asksPrice, districtAt, levelOf, mapsUrl, search } from './logic'
 import { LANGS, STRINGS, initialLang, saveLang, type Lang } from './i18n'
 import type { CatId, Level, Screen, Venue } from './types'
 
-const ORDER: Screen[] = ['where', 'cat', 'price', 'sub', 'res']
+const FULL: Screen[] = ['where', 'cat', 'sub', 'price', 'res']
+const NO_PRICE: Screen[] = ['where', 'cat', 'sub', 'res']
 const SUB_GRADIENTS = ['g5', 'g1', 'g2', 'g3', 'g4', 'g0']
 const RES_GRADIENTS = ['g4', 'g5', 'g2', 'g3']
 const PRICE_GRADIENTS = ['g5', 'g1', 'g3']
@@ -37,15 +38,12 @@ export default function App() {
   }, [screen, page])
 
   const placeName = place.gps ? T.where.you : LANDMARKS[place.arr][0]
+  const ORDER = asksPrice(cat, sub) ? FULL : NO_PRICE
   const step = ORDER.indexOf(screen)
 
   function go(to: Screen) {
-    const i = ORDER.indexOf(to)
-    if (i <= ORDER.indexOf('cat')) {
-      setPrice(null)
-      setSub(null)
-    }
-    if (i <= ORDER.indexOf('price')) setSub(null)
+    if (to === 'where' || to === 'cat') setSub(null)
+    if (to !== 'res') setPrice(null)
     setPage(0)
     setScreen(to)
   }
@@ -115,9 +113,11 @@ export default function App() {
                 <button className="pill ghost" onClick={locate}>
                   {T.where.gps}
                 </button>
-                <button className="pill" onClick={() => go('cat')}>
+                <button className="pill go" onClick={() => go('cat')}>
                   {T.where.next}
-                  <i>+</i>
+                  <i>
+                    <Arrow />
+                  </i>
                 </button>
               </div>
               {msg && (
@@ -139,7 +139,7 @@ export default function App() {
                     className={'tile ' + CATS[k].gradient}
                     onClick={() => {
                       setCat(k)
-                      go('price')
+                      go('sub')
                     }}
                   >
                     <b>{T.catLabel[k][0]}</b>
@@ -150,10 +150,10 @@ export default function App() {
             </>
           )}
 
-          {screen === 'price' && cat && (
+          {screen === 'price' && cat && sub && (
             <>
               <h1>{T.price.title}</h1>
-              <p className="sub">{T.price.sub(T.catLabel[cat][0])}</p>
+              <p className="sub">{T.price.sub(T.subs[sub][0])}</p>
               <div className="tiles">
                 {LEVELS.map((l, i) => (
                   <button
@@ -161,7 +161,7 @@ export default function App() {
                     className={'tile price ' + PRICE_GRADIENTS[i]}
                     onClick={() => {
                       setPrice(l)
-                      go('sub')
+                      go('res')
                     }}
                   >
                     <span>
@@ -175,12 +175,10 @@ export default function App() {
             </>
           )}
 
-          {screen === 'sub' && cat && price && (
+          {screen === 'sub' && cat && (
             <>
               <h1>{T.sub.title[cat]}</h1>
-              <p className="sub">
-                {T.catLabel[cat][0]} · {T.level[price]}
-              </p>
+              <p className="sub">{T.cat.near(placeName)}</p>
               <div className="tiles two">
                 {Object.keys(CATS[cat].subs).map((id, i) => (
                   <button
@@ -188,7 +186,7 @@ export default function App() {
                     className={'tile ' + SUB_GRADIENTS[i % SUB_GRADIENTS.length]}
                     onClick={() => {
                       setSub(id)
-                      go('res')
+                      go(asksPrice(cat, id) ? 'price' : 'res')
                     }}
                   >
                     <b>{T.subs[id][0]}</b>
@@ -199,7 +197,7 @@ export default function App() {
             </>
           )}
 
-          {screen === 'res' && cat && price && sub && (
+          {screen === 'res' && cat && sub && (
             <Results
               lang={lang}
               place={place}
@@ -242,7 +240,7 @@ interface ResultsProps {
   place: Place
   placeName: string
   cat: CatId
-  price: Level
+  price: Level | null
   sub: string
   page: number
   onMore: () => void
@@ -258,12 +256,13 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
   const shown = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
   const more = list.length > (page + 1) * PER_PAGE
   const fmtKm = (d: number) => d.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  const why = (o: Venue) => (lang === 'fr' ? o.wf : lang === 'en' ? o.we : o.w) || o.w
   const priceText = (o: Venue) => (cat === 'cafe' && o.lc ? T.cafeShort[o.lc] : o.p.replace(' (aprox.)', ''))
 
   return (
     <>
       <h1>{T.res.title}</h1>
-      <p className="sub">{T.res.sub(T.subs[sub][0], T.level[price], placeName)}</p>
+      <p className="sub">{T.res.sub(T.subs[sub][0], price ? T.level[price] : null, placeName)}</p>
       {filled && page === 0 && <p className="note lead">{T.res.few(exact)}</p>}
       {shown.length ? (
         <div className="res">
@@ -271,7 +270,15 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
             const min = o.dist == null ? null : Math.max(1, Math.round(o.dist * MIN_PER_KM))
             const lv = levelOf(o, cat)
             return (
-              <article key={o.n + o.a} className={'card ' + RES_GRADIENTS[i % RES_GRADIENTS.length]}>
+              <a
+                key={o.n + o.a}
+                className={'card ' + RES_GRADIENTS[i % RES_GRADIENTS.length]}
+                href={mapsUrl(o)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${o.n}, ${T.res.maps}`}
+                style={{ animationDelay: `${i * 70}ms` }}
+              >
                 <div className="hd">
                   <div>
                     <div className="k">
@@ -288,22 +295,18 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
                   {min ?? '--'}
                   <small>{o.dist == null ? T.res.inArr(T.arr(o.a)) : T.res.walk(fmtKm(o.dist))}</small>
                 </div>
-                {lv !== price && <span className="flag">{T.res.otherPrice(T.level[lv])}</span>}
-                <p className="why" lang="es">
-                  {o.w}
-                </p>
-                <a className="pill" href={mapsUrl(o)} target="_blank" rel="noopener noreferrer">
-                  {T.res.maps}
-                  <i>↗</i>
-                </a>
-              </article>
+                {price && lv !== price && <span className="flag">{T.res.otherPrice(T.level[lv])}</span>}
+                <p className="why">{why(o)}</p>
+                <span className="out" aria-hidden="true">
+                  <Arrow up />
+                </span>
+              </a>
             )
           })}
         </div>
       ) : (
         <div className="empty">{T.res.none}</div>
       )}
-      {lang !== 'es' && shown.length > 0 && <p className="note">{T.res.whyNote}</p>}
       <div className="row">
         {more && (
           <button className="pill" onClick={onMore}>
@@ -316,5 +319,13 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
         </button>
       </div>
     </>
+  )
+}
+
+function Arrow({ up = false }: { up?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={up ? { transform: 'rotate(-45deg)' } : undefined}>
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }

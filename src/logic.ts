@@ -72,6 +72,9 @@ export const CATS: Record<CatId, Category> = {
 
 export const LEVELS: Level[] = ['Barato', 'Medio', 'Caro']
 
+/** Cafés and beer skip the price step: they are all affordable. */
+export const asksPrice = (cat: CatId | null, sub: string | null) => cat !== 'cafe' && sub !== 'beer'
+
 export function km(a: [number, number], b: [number, number]): number {
   const R = 6371
   const r = Math.PI / 180
@@ -107,7 +110,8 @@ export interface Query {
   where: [number, number]
   whereArr: number
   cat: CatId
-  price: Level
+  /** null: no price step (cafés, beer) */
+  price: Level | null
   sub: string
 }
 
@@ -115,6 +119,7 @@ export interface Query {
  * Venues of the chosen category and subtype within MAX_KM of the reference point.
  * Venues with no coordinates count only when they are in the chosen arrondissement.
  * The chosen price comes first; other prices fill in when there are fewer than three.
+ * With no price (cafés, beer) every venue matches and the nearest come first.
  */
 export function search(q: Query): { list: Result[]; filled: boolean; exact: number } {
   const C = CATS[q.cat]
@@ -125,7 +130,7 @@ export function search(q: Query): { list: Result[]; filled: boolean; exact: numb
     .map((o) => ({ ...o, dist: o.ll ? km(q.where, o.ll) : null }))
     .filter((o) => (o.dist != null ? o.dist <= MAX_KM : o.a === q.whereArr))
 
-  const matches = (o: Result) => levelOf(o, q.cat) === q.price
+  const matches = (o: Result) => q.price == null || levelOf(o, q.cat) === q.price
   const exact = near.filter(matches).length
   const list = exact < PER_PAGE ? near : near.filter(matches)
   const dk = (o: Result) => (o.dist == null ? 0.9 : o.dist)

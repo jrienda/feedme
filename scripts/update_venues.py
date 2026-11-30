@@ -11,7 +11,7 @@ changes.json:
   "seen":    [ "https://… every article read this week" ]
 }
 
-Venue fields are those of src/types.ts (n, a, d, t, p, w, g, cf, co, be, lv, lc, r);
+Venue fields are those of src/types.ts (n, a, d, t, p, w, wf, we, g, cf, co, be, lv, lc, r);
 the vocabularies allowed are the ones already used in venues.json.
 New venues are geocoded offline against the BAN. Closed venues move to
 data/closed.json. Every change is logged in data/CHANGELOG.md, and article
@@ -33,7 +33,7 @@ CLOSED = ROOT / 'data' / 'closed.json'
 SEEN = ROOT / 'data' / 'seen.json'
 LOG = ROOT / 'data' / 'CHANGELOG.md'
 
-FIELDS = ['n', 'a', 'd', 't', 'p', 'w', 'g', 'cf', 'co', 'be', 'lv', 'r']
+FIELDS = ['n', 'a', 'd', 't', 'p', 'w', 'wf', 'we', 'g', 'cf', 'co', 'be', 'lv', 'r']
 LEVELS = {'Barato', 'Medio', 'Caro'}
 
 
@@ -76,8 +76,9 @@ def check(o, V):
     for f, col in (('cf', 'Café'), ('co', 'Comida'), ('be', 'Bebida')):
         if (col in o['g'].split(', ')) != bool(o[f]):
             errs.append(f'{f} debe tener valor si y solo si g incluye {col}')
-    if len(o['w']) > 140:
-        errs.append('w demasiado largo (máx. 140 caracteres)')
+    for f in ('w', 'wf', 'we'):
+        if len(o[f]) > 60:
+            errs.append(f'{f} demasiado largo (máx. 60 caracteres)')
     return errs
 
 

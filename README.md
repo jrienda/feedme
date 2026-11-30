@@ -2,7 +2,7 @@
 
 Recomendaciones de cafés, comida y bares en París a menos de 1 km a pie.
 
-El flujo tiene cinco pasos: ubicación (arrondissement o GPS) → café / comida / bebida → precio → tipo → 3 sugerencias andando. Si eliges un arrondissement, el punto de referencia es su lugar más conocido (12e → Bastille, 18e → Montmartre).
+El flujo es: ubicación (arrondissement o GPS) → café / comida / bebida → tipo → precio → 3 sugerencias andando. Café y cerveza se saltan el paso de precio. Si eliges un arrondissement, el punto de referencia es su lugar más conocido (12e → Bastille, 18e → Montmartre).
 
 La app es una web instalable (PWA) hecha con React, Vite y TypeScript, y funciona en español, francés e inglés.
 
@@ -34,7 +34,7 @@ En el móvil, abre la URL y elige **Añadir a pantalla de inicio**: se abre a pa
 | `src/data/venues.json` | Los locales, exportados de la tabla "Locales" (974 activos). |
 | `src/data/paris.json` | Contornos de los 20 arrondissements dentro del Périphérique, el Sena y la proyección del mapa. |
 
-Campos de cada local: `n` nombre, `a` arrondissement, `d` dirección, `t` tipo, `p` precio mostrado, `w` por qué es conocido, `g` categorías, `cf` / `co` / `be` subtipos de café, comida y bebida, `lv` nivel de precio, `lc` nivel de precio de café, `r` número de fuentes, `ll` coordenadas [lat, lon].
+Campos de cada local: `n` nombre, `a` arrondissement, `d` dirección, `t` tipo, `p` precio mostrado, `w` / `wf` / `we` frase corta en español, francés e inglés, `g` categorías, `cf` / `co` / `be` subtipos de café, comida y bebida, `lv` nivel de precio, `lc` nivel de precio de café, `r` número de fuentes, `ll` coordenadas [lat, lon].
 
 ### Coordenadas
 
@@ -56,5 +56,4 @@ Los locales sin coordenadas solo aparecen cuando se elige su mismo arrondissemen
 
 ## Pendiente
 
-- El texto "por qué es conocido" solo está en español. En francés e inglés se muestra en español con un aviso.
 - 57 locales no tienen dirección y, por tanto, tampoco coordenadas.

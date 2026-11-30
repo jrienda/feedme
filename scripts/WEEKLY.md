@@ -35,7 +35,9 @@ Busca la dirección exacta en la ficha de la guía. No la saques de Google Maps.
 | `d` | Dirección: `12 rue Oberkampf`, `5 bis passage …`, `80 bd …` |
 | `t` | Uno de: Restaurante, Bistró, Bistró clásico, Neobistró, Cocina de autor, Alta cocina, Brasserie, Bouillon, Street food, Pizzería, Crêperie, Café, Café-bistró, Café histórico, Néocafé, Salón de té, Panadería, Pastelería, Panadería / mercado, Mercado, Bar, Bar de vinos, Bar de cócteles, Bar de hotel, Bar-café, Rooftop, Club |
 | `p` | €, €€, €€€ o €€€€ (añade ` (aprox.)` si lo estimas) |
-| `w` | Por qué es conocido: una frase en español, de 140 caracteres como máximo, con lo concreto (chef, plato, ambiente) |
+| `w` | Una frase en español, de 60 caracteres como máximo. Muy curada y directa: el dato que lo distingue (chef, plato, sitio, año). Sin adjetivos vacíos ni punto final. Ejemplos: «1730. La pastelería más antigua de París», «Pici cacio e pepe, el motivo de la visita» |
+| `wf` | La misma frase en francés, adaptada y no traducida palabra por palabra: «1730. La plus vieille pâtisserie de Paris» |
+| `we` | La misma frase en inglés: «1730. Paris’s oldest pâtisserie» |
 | `g` | Comida, Bebida, Café (separados por «, ») |
 | `cf` | Si es Café: Para sentarse, Para llevar, Con dulces |
 | `co` | Si es Comida: Francesa, Asiática, Italiana, Para compartir, Rápido / barato, Mediterránea, Latina, Vegetariana, Otras cocinas |

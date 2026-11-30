@@ -19,7 +19,7 @@ interface Strings {
   subs: Record<string, [string, string]>
   res: {
     title: string
-    sub: (sub: string, price: string, where: string) => string
+    sub: (sub: string, price: string | null, where: string) => string
     few: (n: number) => string
     min: string
     walk: (km: string) => string
@@ -29,7 +29,6 @@ interface Strings {
     none: string
     more: string
     restart: string
-    whyNote: string
   }
   foot: string
   loading: string
@@ -50,7 +49,7 @@ const ES: Strings = {
     from: (s) => `desde ${s}`,
     you: 'tu ubicación',
     gps: 'Usar mi ubicación',
-    next: 'Seguir',
+    next: 'Encuéntrame un sitio',
     locating: 'Buscando tu ubicación…',
     noGps: 'No se pudo leer tu ubicación. Elige tu distrito en el mapa.',
     outside: 'Pareces estar fuera de París. Elige un distrito en el mapa.',
@@ -86,17 +85,16 @@ const ES: Strings = {
   },
   res: {
     title: 'Tres para ti',
-    sub: (s, p, w) => `${s} · ${p} · a pie desde ${w}`,
+    sub: (s, p, w) => [s, p, `a pie desde ${w}`].filter(Boolean).join(' · '),
     few: (n) => (n === 0 ? 'Ningún sitio a pie con este precio; te enseñamos otros.' : `Solo ${n} a pie con este precio; completamos con otros.`),
     min: 'min',
     walk: (k) => `min andando · ${k} km`,
     inArr: (a) => `min · en el ${a}`,
     otherPrice: (l) => `Precio ${l.toLowerCase()}`,
-    maps: 'Abrir en Maps',
+    maps: 'abrir en Google Maps',
     none: 'Nada a menos de 1 km con esos filtros. Prueba otro tipo u otro punto.',
     more: 'Otras 3',
     restart: 'Empezar de nuevo',
-    whyNote: '',
   },
   foot: 'Máximo 1 km a pie',
   loading: 'Cargando…',
@@ -117,7 +115,7 @@ const FR: Strings = {
     from: (s) => `depuis ${s}`,
     you: 'votre position',
     gps: 'Utiliser ma position',
-    next: 'Continuer',
+    next: 'Trouve-moi une adresse',
     locating: 'Recherche de votre position…',
     noGps: 'Impossible de lire votre position. Choisissez votre arrondissement sur la carte.',
     outside: 'Vous semblez être hors de Paris. Choisissez un arrondissement sur la carte.',
@@ -153,17 +151,16 @@ const FR: Strings = {
   },
   res: {
     title: 'Trois pour vous',
-    sub: (s, p, w) => `${s} · ${p} · à pied depuis ${w}`,
+    sub: (s, p, w) => [s, p, `à pied depuis ${w}`].filter(Boolean).join(' · '),
     few: (n) => (n === 0 ? 'Aucune adresse à pied à ce prix ; voici d’autres options.' : `Seulement ${n} à pied à ce prix ; on complète avec d’autres.`),
     min: 'min',
     walk: (k) => `min à pied · ${k} km`,
     inArr: (a) => `min · dans le ${a}`,
     otherPrice: (l) => `Prix : ${l.toLowerCase()}`,
-    maps: 'Ouvrir dans Maps',
+    maps: 'ouvrir dans Google Maps',
     none: 'Rien à moins d’1 km avec ces filtres. Essayez un autre type ou un autre point.',
     more: '3 autres',
     restart: 'Recommencer',
-    whyNote: 'Description en espagnol',
   },
   foot: '1 km à pied maximum',
   loading: 'Chargement…',
@@ -212,7 +209,7 @@ const EN: Strings = {
     from: (s) => `from ${s}`,
     you: 'your location',
     gps: 'Use my location',
-    next: 'Next',
+    next: 'Find me a place',
     locating: 'Finding your location…',
     noGps: 'Couldn’t read your location. Pick your district on the map.',
     outside: 'You seem to be outside Paris. Pick a district on the map.',
@@ -248,17 +245,16 @@ const EN: Strings = {
   },
   res: {
     title: 'Three for you',
-    sub: (s, p, w) => `${s} · ${p} · walking from ${w}`,
+    sub: (s, p, w) => [s, p, `walking from ${w}`].filter(Boolean).join(' · '),
     few: (n) => (n === 0 ? 'Nothing within walking distance at this price; here are other options.' : `Only ${n} within walking distance at this price; we filled in with others.`),
     min: 'min',
     walk: (k) => `min walk · ${k} km`,
     inArr: (a) => `min · in the ${a}`,
     otherPrice: (l) => `Price: ${l.toLowerCase()}`,
-    maps: 'Open in Maps',
+    maps: 'open in Google Maps',
     none: 'Nothing within 1 km with these filters. Try another type or another spot.',
     more: '3 more',
     restart: 'Start over',
-    whyNote: 'Description in Spanish',
   },
   foot: '1 km walk at most',
   loading: 'Loading…',
