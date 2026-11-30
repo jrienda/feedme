@@ -1,5 +1,9 @@
 # Cambios semanales
 
+## 2026-11-30 · 1008 locales
+
+- Nuevo: **Nonette** (11e, 71 rue Jean-Pierre-Timbaud, coordenadas: exacta) · Street food · [Sortir à Paris](https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/articles/254283-nonette-the-hood-s-banh-mi-and-donut-counter)
+
 ## 2026-11-30 · 1007 locales
 
 - Nuevo: **The Hood** (11e, 80 rue Jean-Pierre-Timbaud, coordenadas: exacta) · Café · [Time Out](https://www.timeout.fr/paris/restaurants/the-hood)
