@@ -1,5 +1,28 @@
 # Cambios semanales
 
+## 2026-11-30 · 1006 locales
+
+- Nuevo: **Le Traiteur Marocain (Enfants Rouges)** (3e, 39 rue de Bretagne, coordenadas: exacta) · Street food · [Do It In Paris](https://doitinparis.com/fr/meilleurs-couscous-paris-24225)
+- Nuevo: **Yemma** (11e, 119 rue du Chemin-Vert, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
+- Nuevo: **Mansouria** (11e, 11 rue Faidherbe, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
+- Nuevo: **Le 404** (3e, 69 rue des Gravilliers, coordenadas: exacta) · Restaurante · [Do It In Paris](https://doitinparis.com/fr/meilleurs-couscous-paris-24225)
+- Nuevo: **Zerda Café** (10e, 17 rue René-Boulanger, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **L'Homme Bleu** (11e, 55 bis rue Jean-Pierre-Timbaud, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **Le Petit Bleu** (18e, 23 rue Muller, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **Graine** (2e, 114 rue Montmartre, coordenadas: exacta) · Street food · [Do It In Paris](https://doitinparis.com/fr/meilleurs-couscous-paris-24225)
+- Nuevo: **Majouja** (9e, 43 rue Laffitte, coordenadas: exacta) · Restaurante · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/a-la-recherche-du-meilleur-couscous-de-paris)
+- Nuevo: **Le Tourne Bouchon** (6e, 71 bd Raspail, coordenadas: exacta) · Restaurante · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/a-la-recherche-du-meilleur-couscous-de-paris)
+- Nuevo: **L'Atlas** (5e, 12 bd Saint-Germain, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **Darkoum** (19e, 105 rue de Belleville, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **Aux Mille Saveurs** (19e, 58 rue de l'Ourcq, coordenadas: exacta) · Restaurante · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+- Nuevo: **Les 4 Frères** (10e, 37 bd de la Villette, coordenadas: exacta) · Restaurante · [Paris Zigzag](https://www.pariszigzag.fr/bar-restaurant/restaurant/meilleur-couscous-paris/)
+- Nuevo: **Le Pain Vendôme** (3e, 16 passage Vendôme, coordenadas: exacta) · Restaurante · [Paris Zigzag](https://www.pariszigzag.fr/bar-restaurant/restaurant/meilleur-couscous-paris/)
+- Nuevo: **Le Caroubier** (15e, 82 bd Lefebvre, coordenadas: exacta) · Restaurante · [Do It In Paris](https://doitinparis.com/fr/meilleurs-couscous-paris-24225)
+- Nueva mención: **Le Tagine** (11e) · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
+- Nueva mención: **Choukran** (9e) · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
+- Nueva mención: **Le Petit Amazigh** (14e) · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
+- Nueva mención: **Dar Mima** (5e) · [Le Bonbon](https://www.lebonbon.fr/paris/les-tops-food-et-drink/top-des-couscous-a-paris/)
+
 ## 2026-11-30 · 990 locales
 
 - Nuevo: **Mian Guan** (20e, 34 rue de Belleville, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/mian-guan)
