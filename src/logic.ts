@@ -37,7 +37,6 @@ export const LANDMARKS: Record<number, [string, number, number]> = {
 export interface Category {
   key: string
   field: 'cf' | 'co' | 'be'
-  gradient: string
   /** subtype id → values in the data that it covers */
   subs: Record<string, string[]>
 }
@@ -46,13 +45,11 @@ export const CATS: Record<CatId, Category> = {
   cafe: {
     key: 'Café',
     field: 'cf',
-    gradient: 'g0',
     subs: { sit: ['Para sentarse'], takeaway: ['Para llevar'], sweet: ['Con dulces'] },
   },
   comida: {
     key: 'Comida',
     field: 'co',
-    gradient: 'g1',
     subs: {
       french: ['Francesa'],
       share: ['Para compartir'],
@@ -65,7 +62,6 @@ export const CATS: Record<CatId, Category> = {
   bebida: {
     key: 'Bebida',
     field: 'be',
-    gradient: 'g2',
     subs: { cocktails: ['Cócteles'], beer: ['Cerveza'], music: ['Música / salir'], wine: ['Vino'] },
   },
 }

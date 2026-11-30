@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ParisMap } from './ParisMap'
-import { CountUp, RollingNumber } from './motion'
+import { CountUp, RollingNumber, gradients } from './motion'
 import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, asksPrice, districtAt, mapsUrl, search } from './logic'
 import { LANGS, STRINGS, initialLang, saveLang, type Lang } from './i18n'
 import type { CatId, Level, Screen, Venue } from './types'
 
 const FULL: Screen[] = ['where', 'cat', 'sub', 'price', 'res']
 const NO_PRICE: Screen[] = ['where', 'cat', 'sub', 'res']
-const SUB_GRADIENTS = ['g5', 'g1', 'g2', 'g3', 'g4', 'g0']
-const RES_GRADIENTS = ['g4', 'g5', 'g2', 'g3']
-const PRICE_GRADIENTS = ['g5', 'g1', 'g3']
 const SYMBOL: Record<Level, string> = { Barato: '€', Medio: '€€', Caro: '€€€' }
 
 interface Place {
@@ -140,10 +137,10 @@ export default function App() {
               <h1>{T.cat.title}</h1>
               <p className="sub">{T.cat.near(placeName)}</p>
               <div className="tiles">
-                {(Object.keys(CATS) as CatId[]).map((k) => (
+                {(Object.keys(CATS) as CatId[]).map((k, i) => (
                   <button
                     key={k}
-                    className={'tile ' + CATS[k].gradient}
+                    className={'tile ' + gradients('cat', 3)[i]}
                     onClick={() => {
                       setCat(k)
                       go('sub')
@@ -165,7 +162,7 @@ export default function App() {
                 {LEVELS.map((l, i) => (
                   <button
                     key={l}
-                    className={'tile price ' + PRICE_GRADIENTS[i]}
+                    className={'tile price ' + gradients('price' + cat + sub, 3)[i]}
                     onClick={() => {
                       setPrice(l)
                       go('res')
@@ -190,7 +187,7 @@ export default function App() {
                 {Object.keys(CATS[cat].subs).map((id, i) => (
                   <button
                     key={id}
-                    className={'tile ' + SUB_GRADIENTS[i % SUB_GRADIENTS.length]}
+                    className={'tile ' + gradients('sub' + cat, 6)[i]}
                     onClick={() => {
                       setSub(id)
                       go(asksPrice(cat, id) ? 'price' : 'res')
@@ -271,7 +268,7 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
             return (
               <a
                 key={o.n + o.a}
-                className={'card ' + RES_GRADIENTS[i % RES_GRADIENTS.length]}
+                className={'card ' + gradients(`res${cat}${sub}${price}${page}`, PER_PAGE)[i]}
                 href={mapsUrl(o)}
                 target="_blank"
                 rel="noopener noreferrer"
