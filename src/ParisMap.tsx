@@ -37,11 +37,13 @@ const Gradients = memo(function Gradients() {
 interface Props {
   selected: number | null
   point: [number, number] | null
+  /** GPS lookup in progress: the dot pulses like a radar */
+  locating?: boolean
   arrLabel: (n: number) => string
   onPick: (n: number) => void
 }
 
-export function ParisMap({ selected, point, arrLabel, onPick }: Props) {
+export function ParisMap({ selected, point, locating = false, arrLabel, onPick }: Props) {
   const { W, H, s } = PARIS.proj
   const me = point ? project(point) : null
   return (
@@ -81,10 +83,12 @@ export function ParisMap({ selected, point, arrLabel, onPick }: Props) {
         ))}
       </g>
       {me && (
-        <>
-          <circle className="r1" cx={me[0]} cy={me[1]} r={(MAX_KM / 111.32) * s} />
-          <circle className="me" cx={me[0]} cy={me[1]} r={5} />
-        </>
+        // Moved with a CSS transform so the ring glides to the new point instead of jumping.
+        <g className={'here' + (locating ? ' seek' : '')} style={{ transform: `translate(${me[0]}px, ${me[1]}px)` }}>
+          <circle className="r1" r={(MAX_KM / 111.32) * s} />
+          <circle className="ping" r={5} />
+          <circle className="me" r={5} />
+        </g>
       )}
     </svg>
   )

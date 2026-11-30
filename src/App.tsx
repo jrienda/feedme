@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ParisMap } from './ParisMap'
+import { CountUp, RollingNumber } from './motion'
 import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, asksPrice, districtAt, levelOf, mapsUrl, search } from './logic'
 import { LANGS, STRINGS, initialLang, saveLang, type Lang } from './i18n'
 import type { CatId, Level, Screen, Venue } from './types'
@@ -27,6 +28,9 @@ export default function App() {
   const [sub, setSub] = useState<string | null>(null)
   const [page, setPage] = useState(0)
   const [msg, setMsg] = useState('')
+  const [locating, setLocating] = useState(false)
+  /** 1 when moving forward through the steps, -1 when going back: sets the slide direction */
+  const [dir, setDir] = useState(1)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -44,6 +48,7 @@ export default function App() {
   function go(to: Screen) {
     if (to === 'where' || to === 'cat') setSub(null)
     if (to !== 'res') setPrice(null)
+    setDir(ORDER.indexOf(to) < step ? -1 : 1)
     setPage(0)
     setScreen(to)
   }
@@ -56,15 +61,20 @@ export default function App() {
   function locate() {
     if (!navigator.geolocation) return setMsg(T.where.noGps)
     setMsg(T.where.locating)
+    setLocating(true)
     navigator.geolocation.getCurrentPosition(
       (p) => {
+        setLocating(false)
         const me: [number, number] = [p.coords.latitude, p.coords.longitude]
         const arr = districtAt(me[0], me[1])
         if (arr == null) return setMsg(T.where.outside)
         setPlace({ point: me, arr, gps: true })
         setMsg('')
       },
-      () => setMsg(T.where.noGps),
+      () => {
+        setLocating(false)
+        setMsg(T.where.noGps)
+      },
       { timeout: 8000, enableHighAccuracy: true },
     )
   }
@@ -92,14 +102,14 @@ export default function App() {
       </header>
 
       <main>
-        <div className="screen in" key={screen + page}>
+        <div className={'screen in ' + (dir < 0 ? 'back' : 'fwd')} key={screen + page}>
           {screen === 'where' && (
             <>
               <h1>{T.where.title}</h1>
               <p className="sub">{T.where.sub}</p>
               <div className="read">
                 <div className="big" aria-live="polite">
-                  {String(place.arr).padStart(2, '0')}
+                  <RollingNumber value={place.arr} label={T.arr(place.arr)} />
                 </div>
                 <div className="lab">
                   {T.where.arr}
@@ -107,7 +117,7 @@ export default function App() {
                 </div>
               </div>
               <div className="map">
-                <ParisMap selected={place.arr} point={place.point} arrLabel={T.arr} onPick={pick} />
+                <ParisMap selected={place.arr} point={place.point} locating={locating} arrLabel={T.arr} onPick={pick} />
               </div>
               <div className="row">
                 <button className="pill ghost" onClick={locate}>
@@ -206,7 +216,10 @@ export default function App() {
               price={price}
               sub={sub}
               page={page}
-              onMore={() => setPage(page + 1)}
+              onMore={() => {
+                setDir(1)
+                setPage(page + 1)
+              }}
               onRestart={() => go('cat')}
             />
           )}
@@ -292,7 +305,7 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
                   </div>
                 </div>
                 <div className="big">
-                  {min ?? '--'}
+                  {min == null ? '--' : <CountUp to={min} delay={i * 70 + 150} />}
                   <small>{o.dist == null ? T.res.inArr(T.arr(o.a)) : T.res.walk(fmtKm(o.dist))}</small>
                 </div>
                 {price && lv !== price && <span className="flag">{T.res.otherPrice(T.level[lv])}</span>}
@@ -324,7 +337,7 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
 
 function Arrow({ up = false }: { up?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={up ? { transform: 'rotate(-45deg)' } : undefined}>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className={up ? 'up' : undefined}>
       <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
