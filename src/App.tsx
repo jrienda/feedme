@@ -119,7 +119,7 @@ export default function App() {
                 </button>
                 <button className="pill go" onClick={() => go('cat')}>
                   {T.where.next}
-                  <i>
+                  <i className="bare">
                     <Arrow />
                   </i>
                 </button>
@@ -307,9 +307,11 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
       )}
       <div className="row">
         {more && (
-          <button className="pill" onClick={onMore}>
+          <button className="pill more" onClick={onMore}>
+            <i className="bare">
+              <Again />
+            </i>
             {T.res.more}
-            <i>+</i>
           </button>
         )}
         <button className="pill ghost" onClick={onRestart}>
@@ -324,6 +326,15 @@ function Arrow({ up = false }: { up?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className={up ? 'up' : undefined}>
       <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/** Circular arrow: another round of suggestions. */
+function Again() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
