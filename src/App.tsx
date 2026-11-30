@@ -249,7 +249,7 @@ interface ResultsProps {
 
 function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRestart }: ResultsProps) {
   const T = STRINGS[lang]
-  const { list, filled, exact } = useMemo(
+  const { list, near } = useMemo(
     () => search({ where: place.point, whereArr: place.arr, cat, price, sub }),
     [place, cat, price, sub],
   )
@@ -263,7 +263,7 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
     <>
       <h1>{T.res.title}</h1>
       <p className="sub">{T.res.sub(T.subs[sub][0], price ? T.level[price] : null, placeName)}</p>
-      {filled && page === 0 && <p className="note lead">{T.res.few(exact)}</p>}
+      {near < PER_PAGE && list.length > near && page === 0 && <p className="note lead">{T.res.few(near)}</p>}
       {shown.length ? (
         <div className="res">
           {shown.map((o, i) => {

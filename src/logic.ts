@@ -116,29 +116,26 @@ export interface Query {
 }
 
 /**
- * Venues of the chosen category and subtype within MAX_KM of the reference point.
- * Venues with no coordinates count only when they are in the chosen arrondissement.
- * The chosen price comes first; other prices fill in when there are fewer than three.
- * With no price (cafés, beer) every venue matches and the nearest come first.
+ * Venues of the chosen category, subtype and price, nearest first.
+ * Category, subtype and price are never relaxed. When fewer than three are
+ * within MAX_KM, the list simply continues with the next nearest, even from
+ * other arrondissements. Venues with no coordinates only appear in their own
+ * arrondissement. Cafés and beer have no price step, so every price matches.
  */
-export function search(q: Query): { list: Result[]; filled: boolean; exact: number } {
+export function search(q: Query): { list: Result[]; near: number } {
   const C = CATS[q.cat]
   const want = C.subs[q.sub] ?? []
-  const near: Result[] = VENUES.filter(
-    (o) => o.g.split(', ').includes(C.key) && want.some((w) => (o[C.field] || '').split(', ').includes(w)),
+  const dk = (o: Result) => (o.dist == null ? 0.9 : o.dist)
+  const list: Result[] = VENUES.filter(
+    (o) =>
+      o.g.split(', ').includes(C.key) &&
+      want.some((w) => (o[C.field] || '').split(', ').includes(w)) &&
+      (q.price == null || levelOf(o, q.cat) === q.price),
   )
     .map((o) => ({ ...o, dist: o.ll ? km(q.where, o.ll) : null }))
-    .filter((o) => (o.dist != null ? o.dist <= MAX_KM : o.a === q.whereArr))
-
-  const matches = (o: Result) => q.price == null || levelOf(o, q.cat) === q.price
-  const exact = near.filter(matches).length
-  const list = exact < PER_PAGE ? near : near.filter(matches)
-  const dk = (o: Result) => (o.dist == null ? 0.9 : o.dist)
-  list.sort(
-    (a, b) =>
-      Number(!matches(a)) - Number(!matches(b)) || dk(a) - dk(b) || b.r - a.r || a.n.localeCompare(b.n),
-  )
-  return { list, filled: exact < PER_PAGE && list.length > exact, exact }
+    .filter((o) => o.dist != null || o.a === q.whereArr)
+    .sort((a, b) => dk(a) - dk(b) || b.r - a.r || a.n.localeCompare(b.n))
+  return { list, near: list.filter((o) => dk(o) <= MAX_KM).length }
 }
 
 export function mapsUrl(o: Venue): string {
