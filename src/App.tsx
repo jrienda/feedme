@@ -86,23 +86,20 @@ export default function App() {
           ←
         </button>
         <span className="word">feedme</span>
-        <nav className="steps" aria-label="Steps">
-          {ORDER.map((s, j) => (
-            <button
-              key={s}
-              className={j < step ? 'done' : j === step ? 'now' : ''}
-              disabled={j >= step}
-              aria-label={T.step(j + 1) + (j < step ? `, ${T.stepBack}` : '')}
-              onClick={() => go(s)}
-            >
-              {j + 1}
-            </button>
-          ))}
-        </nav>
+        <label className="lang">
+          <span className="sr">{T.lang}</span>
+          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label={T.lang}>
+            {LANGS.map((l) => (
+              <option key={l} value={l}>
+                {l.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </label>
       </header>
 
       <main>
-        <div className={'screen in ' + (dir < 0 ? 'back' : 'fwd')} key={screen + page}>
+        <div className={'screen in ' + (dir < 0 ? 'from-left' : 'from-right')} key={screen + page}>
           {screen === 'where' && (
             <>
               <h1>{T.where.title}</h1>
@@ -227,17 +224,7 @@ export default function App() {
       </main>
 
       <footer>
-        <span>{T.foot}</span>
-        <label className="lang">
-          <span className="sr">{T.lang}</span>
-          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label={T.lang}>
-            {LANGS.map((l) => (
-              <option key={l} value={l}>
-                {l.toUpperCase()}
-              </option>
-            ))}
-          </select>
-        </label>
+        <p className="caption">{T.caption}</p>
       </footer>
     </div>
   )
