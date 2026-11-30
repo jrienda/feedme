@@ -2,6 +2,13 @@
 
 ## 2026-11-30 · 1006 locales
 
+- Sin cambios.
+
+No aplicado:
+- The Hood: w demasiado largo (máx. 60 caracteres)
+
+## 2026-11-30 · 1006 locales
+
 - Nuevo: **Le Traiteur Marocain (Enfants Rouges)** (3e, 39 rue de Bretagne, coordenadas: exacta) · Street food · [Do It In Paris](https://doitinparis.com/fr/meilleurs-couscous-paris-24225)
 - Nuevo: **Yemma** (11e, 119 rue du Chemin-Vert, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
 - Nuevo: **Mansouria** (11e, 11 rue Faidherbe, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/ou-manger-un-bon-couscous-a-paris)
