@@ -17,6 +17,13 @@ Solo las fuentes de la lista original, y solo lo publicado desde la última ejec
 
 Si una fuente no carga, anótalo en el resumen y sigue con las demás.
 
+## 1b. Tareas puntuales
+
+Haz estas tareas además de la revisión normal. Cuando termines una, bórrala de esta lista en el mismo commit. Si una no se puede completar, déjala y explica en el resumen por qué.
+
+- [ ] **Pasada completa de Le Fooding París.** Recorre todas las fichas de París en lefooding.com (restaurantes, bares, caves y commerces; las búsquedas tienen varias páginas) y compáralas con `src/data/venues.json`. Añade las que falten y encajen en los criterios de la sección 2. Incluye en `seen.json` cada ficha revisada. Si son muchas, reparte el trabajo en varias semanas: anota aquí hasta qué página llegaste.
+- [ ] **Palmarés del guía Fooding 2027.** Cuando lefooding.com publique los 13 premiados del guía 2027, añade los de París que falten. A los que ya estén, súmales una mención. Hasta entonces, deja esta tarea como está.
+
 ## 2. Qué entra
 
 - Locales dentro de París intramuros (arrondissements 1–20) que encajen en el estilo de la lista: «nuevos clásicos», cafés de especialidad, néobistrots, bares de vino natural, cócteles de autor, boulangeries reconocidas.
