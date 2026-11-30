@@ -24,7 +24,6 @@ interface Strings {
     min: string
     walk: (km: string) => string
     inArr: (a: string) => string
-    otherPrice: (l: string) => string
     maps: string
     none: string
     more: string
@@ -91,7 +90,6 @@ const ES: Strings = {
     min: 'min',
     walk: (k) => `min andando · ${k} km`,
     inArr: (a) => `min · en el ${a}`,
-    otherPrice: (l) => `Precio ${l.toLowerCase()}`,
     maps: 'abrir en Google Maps',
     none: 'Nada a menos de 1 km con esos filtros. Prueba otro tipo u otro punto.',
     more: 'Otras 3',
@@ -158,7 +156,6 @@ const FR: Strings = {
     min: 'min',
     walk: (k) => `min à pied · ${k} km`,
     inArr: (a) => `min · dans le ${a}`,
-    otherPrice: (l) => `Prix : ${l.toLowerCase()}`,
     maps: 'ouvrir dans Google Maps',
     none: 'Rien à moins d’1 km avec ces filtres. Essayez un autre type ou un autre point.',
     more: '3 autres',
@@ -253,7 +250,6 @@ const EN: Strings = {
     min: 'min',
     walk: (k) => `min walk · ${k} km`,
     inArr: (a) => `min · in the ${a}`,
-    otherPrice: (l) => `Price: ${l.toLowerCase()}`,
     maps: 'open in Google Maps',
     none: 'Nothing within 1 km with these filters. Try another type or another spot.',
     more: '3 more',

@@ -108,7 +108,6 @@ h1 { font-size: 30px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 
 .ring { flex: none; width: 58px; height: 58px; border-radius: 50%; border: 1px solid #ffffff55; display: grid; place-content: center; font-size: 15px; text-align: center; line-height: 1; }
 .ring small { display: block; font-size: 10px; opacity: 0.8; }
 .card .why { margin: 0; padding-right: 44px; font-size: 15px; line-height: 1.35; opacity: 0.95; }
-.card .flag { font-size: 12px; background: #0005; border-radius: 99px; padding: 3px 10px; justify-self: start; }
 .empty { padding: 28px; border: 1px dashed #3a3a40; border-radius: 28px; text-align: center; color: var(--mute); }
 footer { padding: 22px 12px 0; }
 .caption { margin: 0 auto; max-width: 300px; text-align: center; font-size: 13px; line-height: 1.45; color: #6f6d75; text-wrap: balance; }

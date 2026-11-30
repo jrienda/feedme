@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ParisMap } from './ParisMap'
 import { CountUp, RollingNumber } from './motion'
-import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, asksPrice, districtAt, levelOf, mapsUrl, search } from './logic'
+import { CATS, LANDMARKS, LEVELS, MIN_PER_KM, PER_PAGE, asksPrice, districtAt, mapsUrl, search } from './logic'
 import { LANGS, STRINGS, initialLang, saveLang, type Lang } from './i18n'
 import type { CatId, Level, Screen, Venue } from './types'
 
@@ -268,7 +268,6 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
         <div className="res">
           {shown.map((o, i) => {
             const min = o.dist == null ? null : Math.max(1, Math.round(o.dist * MIN_PER_KM))
-            const lv = levelOf(o, cat)
             return (
               <a
                 key={o.n + o.a}
@@ -295,7 +294,6 @@ function Results({ lang, place, placeName, cat, price, sub, page, onMore, onRest
                   {min == null ? '--' : <CountUp to={min} delay={i * 70 + 150} />}
                   <small>{o.dist == null ? T.res.inArr(T.arr(o.a)) : T.res.walk(fmtKm(o.dist))}</small>
                 </div>
-                {price && lv !== price && <span className="flag">{T.res.otherPrice(T.level[lv])}</span>}
                 <p className="why">{why(o)}</p>
                 <span className="out" aria-hidden="true">
                   <Arrow up />
