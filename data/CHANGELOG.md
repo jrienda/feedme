@@ -1,5 +1,9 @@
 # Cambios semanales
 
+## 2026-11-30 · 1007 locales
+
+- Nuevo: **The Hood** (11e, 80 rue Jean-Pierre-Timbaud, coordenadas: exacta) · Café · [Time Out](https://www.timeout.fr/paris/restaurants/the-hood)
+
 ## 2026-11-30 · 1006 locales
 
 - Sin cambios.
