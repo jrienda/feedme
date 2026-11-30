@@ -222,6 +222,9 @@ export default function App() {
 
       <footer>
         <p className="caption">{T.caption}</p>
+        <a className="support" href="https://buymeacoffee.com/plusquecafe" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">☕</span> {T.support}
+        </a>
       </footer>
     </div>
   )

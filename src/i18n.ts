@@ -31,6 +31,7 @@ interface Strings {
   }
   foot: string
   caption: string
+  support: string
   loading: string
   arr: (n: number) => string
   types: Record<string, string>
@@ -96,6 +97,7 @@ const ES: Strings = {
     restart: 'Empezar de nuevo',
   },
   foot: 'Máximo 1 km a pie',
+  support: 'Apoya este proyecto',
   caption: '¿Tienes hambre? Déjalo en nuestras manos. Curado por diseñadores y artistas.',
   loading: 'Cargando…',
   arr: (n) => (n === 1 ? '1er' : `${n}e`),
@@ -162,6 +164,7 @@ const FR: Strings = {
     restart: 'Recommencer',
   },
   foot: '1 km à pied maximum',
+  support: 'Soutenir ce projet',
   caption: 'Une petite faim ? Laissez-nous faire. Sélection signée par des designers et des artistes.',
   loading: 'Chargement…',
   arr: (n) => (n === 1 ? '1er' : `${n}e`),
@@ -256,6 +259,7 @@ const EN: Strings = {
     restart: 'Start over',
   },
   foot: '1 km walk at most',
+  support: 'Support this project',
   caption: 'Hungry? Leave it to us. Curated by designers and artists.',
   loading: 'Loading…',
   arr: (n) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`),
