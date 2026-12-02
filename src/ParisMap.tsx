@@ -39,11 +39,13 @@ interface Props {
   point: [number, number] | null
   /** GPS lookup in progress: the dot pulses like a radar */
   locating?: boolean
+  /** Result spots to mark, numbered in order */
+  pins?: [number, number][]
   arrLabel: (n: number) => string
   onPick: (n: number) => void
 }
 
-export function ParisMap({ selected, point, locating = false, arrLabel, onPick }: Props) {
+export function ParisMap({ selected, point, locating = false, pins = [], arrLabel, onPick }: Props) {
   const { W, H, s } = PARIS.proj
   const me = point ? project(point) : null
   return (
@@ -90,6 +92,15 @@ export function ParisMap({ selected, point, locating = false, arrLabel, onPick }
           <circle className="me" r={5} />
         </g>
       )}
+      {pins.map((ll, i) => {
+        const [x, y] = project(ll)
+        return (
+          <g key={i} className="pin" style={{ transform: `translate(${x}px, ${y}px)`, animationDelay: `${i * 90 + 200}ms` }}>
+            <circle r={7} />
+            <text>{i + 1}</text>
+          </g>
+        )
+      })}
     </svg>
   )
 }

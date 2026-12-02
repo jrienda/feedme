@@ -39,6 +39,15 @@ export default function App() {
   }, [screen, page])
 
   const placeName = place.gps ? T.where.you : LANDMARKS[place.arr][0]
+  const wide = useWide()
+  /** On desktop the results are also pinned on the big map. */
+  const pins = useMemo(() => {
+    if (!wide || screen !== 'res' || !cat || !sub) return []
+    const { list } = search({ where: place.point, whereArr: place.arr, cat, price, sub })
+    return list
+      .slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
+      .flatMap((o) => (o.ll ? [o.ll] : []))
+  }, [wide, screen, cat, sub, price, page, place])
   const ORDER = asksPrice(cat, sub) ? FULL : NO_PRICE
   const step = ORDER.indexOf(screen)
 
@@ -76,7 +85,16 @@ export default function App() {
     )
   }
 
-  return (
+  const map = (
+    <ParisMap selected={place.arr} point={place.point} locating={locating} pins={pins} arrLabel={T.arr} onPick={pick} />
+  )
+  const support = (
+    <a className="support" href="https://buymeacoffee.com/plusquecafe" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">☕</span> {T.support}
+    </a>
+  )
+
+  const app = (
     <div className="dev">
       <header className="top">
         <button className="back" aria-label={T.back} hidden={step === 0} onClick={() => go(ORDER[step - 1])}>
@@ -110,9 +128,7 @@ export default function App() {
                   <b>{place.gps ? T.where.you : T.where.from(placeName)}</b>
                 </div>
               </div>
-              <div className="map">
-                <ParisMap selected={place.arr} point={place.point} locating={locating} arrLabel={T.arr} onPick={pick} />
-              </div>
+              {!wide && <div className="map">{map}</div>}
               <div className="row">
                 <button className="pill ghost" onClick={locate}>
                   {T.where.gps}
@@ -220,14 +236,43 @@ export default function App() {
         </div>
       </main>
 
-      <footer>
-        <p className="caption">{T.caption}</p>
-        <a className="support" href="https://buymeacoffee.com/plusquecafe" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">☕</span> {T.support}
-        </a>
-      </footer>
+      {!wide && (
+        <footer>
+          <p className="caption">{T.caption}</p>
+          {support}
+        </footer>
+      )}
     </div>
   )
+
+  if (!wide) return app
+  return (
+    <div className="desk">
+      <aside className="side">
+        <div className="brand">
+          <p className="brand-word">feedme</p>
+          <p className="brand-city">Paris</p>
+          <p className="caption">{T.caption}</p>
+        </div>
+        <div className="map big-map">{map}</div>
+        {support}
+      </aside>
+      {app}
+    </div>
+  )
+}
+
+/** True on screens wide enough for the two-column desktop layout. */
+function useWide(): boolean {
+  const q = '(min-width: 1000px)'
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const m = window.matchMedia(q)
+    const on = () => setWide(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return wide
 }
 
 function fromLandmark(n: number): Place {
