@@ -250,8 +250,9 @@ export default function App() {
     <div className="desk">
       <aside className="side">
         <div className="brand">
-          <p className="brand-word">feedme</p>
-          <p className="brand-city">Paris</p>
+          <p className="brand-line">
+            <span className="brand-word">feedme</span> <span className="brand-city">Paris</span>
+          </p>
           <p className="caption">{T.caption}</p>
         </div>
         <div className="map big-map">{map}</div>
