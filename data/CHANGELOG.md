@@ -1,5 +1,9 @@
 # Cambios semanales
 
+## 2026-12-04 · 1019 locales
+
+- Nuevo: **Yvonne** (11e, 49 rue Popincourt, coordenadas: exacta) · Bistró · [Gilles Pudlowski](https://www.gillespudlowski.com/431649/restaurants/paris-11e-les-plaisirs-dyvonne)
+
 ## 2026-12-04 · 1018 locales
 
 - Nuevo: **Les Murmures** (20e, 49 rue de la Chine, coordenadas: exacta) · Bistró · [Le Fooding](https://lefooding.com/restaurants/les-murmures)
