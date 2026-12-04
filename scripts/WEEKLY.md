@@ -22,6 +22,7 @@ Si una fuente no carga, anótalo en el resumen y sigue con las demás.
 Haz estas tareas además de la revisión normal. Cuando termines una, bórrala de esta lista en el mismo commit. Si una no se puede completar, déjala y explica en el resumen por qué.
 
 - [ ] **Pasada completa de Le Fooding París.** Recorre todas las fichas de París en lefooding.com (restaurantes, bares, caves y commerces; las búsquedas tienen varias páginas) y compáralas con `src/data/venues.json`. Añade las que falten y encajen en los criterios de la sección 2. Incluye en `seen.json` cada ficha revisada. Si son muchas, reparte el trabajo en varias semanas: anota aquí hasta qué página llegaste.
+  - Progreso (2026-12-04): restaurantes de París (`lefooding.com/recherche/restaurant/place/paris-8246`), páginas 1–25 de 25, hechas. Pendiente: la ficha de La Cave à Michel (10e, no cargó) y las búsquedas de bares, caves y commerces.
 - [ ] **Palmarés del guía Fooding 2027.** Cuando lefooding.com publique los 13 premiados del guía 2027, añade los de París que falten. A los que ya estén, súmales una mención. Hasta entonces, deja esta tarea como está.
 
 ## 2. Qué entra

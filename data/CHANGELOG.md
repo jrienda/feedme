@@ -1,5 +1,19 @@
 # Cambios semanales
 
+## 2026-12-04 · 1018 locales
+
+- Nuevo: **Les Murmures** (20e, 49 rue de la Chine, coordenadas: exacta) · Bistró · [Le Fooding](https://lefooding.com/restaurants/les-murmures)
+- Nuevo: **Acca** (20e, 22 villa Riberolle, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/acca)
+- Nuevo: **La Robe et le Palais** (1e, 13 rue des Lavandières-Sainte-Opportune, coordenadas: exacta) · Bar de vinos · [Time Out](https://www.timeout.fr/paris/restaurants/la-robe-et-le-palais)
+- Nuevo: **alt** (16e, 25 rue Le Sueur, coordenadas: exacta) · Bistró · [Le Fooding](https://lefooding.com/restaurants/alt)
+- Nuevo: **SENsation** (11e, 32 rue Saint-Maur, coordenadas: exacta) · Restaurante · [Le Fooding](https://lefooding.com/restaurants/sensation)
+- Nuevo: **Kamo** (10e, 17 rue Martel, coordenadas: exacta) · Neobistró · [Le Fooding](https://lefooding.com/restaurants/kamo-4)
+- Nuevo: **Délit.** (16e, 55 av. Marceau, coordenadas: exacta) · Street food · [Le Fooding](https://lefooding.com/restaurants/delit)
+- Nuevo: **Pages** (16e, 4 rue Auguste-Vacquerie, coordenadas: exacta) · Alta cocina · [Le Fooding](https://lefooding.com/restaurants/restaurant-pages-paris-5)
+- Nuevo: **Ten Belles 6** (6e, 53 rue du Cherche-Midi, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/restaurants/restaurant-ten-belles-6-paris)
+- Nuevo: **Tomo** (6e, 16 rue Grégoire-de-Tours, coordenadas: exacta) · Salón de té · [Le Fooding](https://lefooding.com/restaurants/tomo)
+- Nueva mención: **Zostera** (16e) · [Time Out](https://www.timeout.fr/paris/actualites/christophe-pele-jette-lancre-a-paris-avec-un-menu-qui-ne-tiendra-pas-en-cinq-temps-120226)
+
 ## 2026-11-30 · 1008 locales
 
 - Nuevo: **Nonette** (11e, 71 rue Jean-Pierre-Timbaud, coordenadas: exacta) · Street food · [Sortir à Paris](https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/articles/254283-nonette-the-hood-s-banh-mi-and-donut-counter)
