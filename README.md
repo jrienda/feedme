@@ -34,7 +34,7 @@ En el móvil, abre la URL y elige **Añadir a pantalla de inicio**: se abre a pa
 | `src/data/venues.json` | Los locales, exportados de la tabla "Locales" (974 activos). |
 | `src/data/paris.json` | Contornos de los 20 arrondissements dentro del Périphérique, el Sena y la proyección del mapa. |
 
-Campos de cada local: `n` nombre, `a` arrondissement, `d` dirección, `t` tipo, `p` precio mostrado, `w` / `wf` / `we` frase corta en español, francés e inglés, `g` categorías, `cf` / `co` / `be` subtipos de café, comida y bebida, `lv` nivel de precio, `lc` nivel de precio de café, `r` número de fuentes, `ll` coordenadas [lat, lon].
+Campos de cada local: `n` nombre, `a` arrondissement, `d` dirección, `t` tipo, `p` precio mostrado, `w` / `wf` / `we` frase corta en español, francés e inglés, `g` categorías, `cf` / `co` / `be` subtipos de café, comida y bebida, `lv` nivel de precio, `lc` nivel de precio de café, `r` número de fuentes, `ll` coordenadas [lat, lon], `top` favorito: sale primero cuando se busca desde su mismo arrondissement.
 
 ### Coordenadas
 

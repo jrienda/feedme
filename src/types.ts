@@ -30,6 +30,8 @@ export interface Venue {
   lc?: Level
   /** number of sources that mention it, used to rank */
   r: number
+  /** favourite: shown first when the person starts from this venue's own arrondissement */
+  top?: boolean
   /** [lat, lon] from the Base Adresse Nationale */
   ll?: [number, number]
 }

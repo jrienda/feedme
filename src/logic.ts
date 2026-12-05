@@ -117,11 +117,14 @@ export interface Query {
  * within MAX_KM, the list simply continues with the next nearest, even from
  * other arrondissements. Venues with no coordinates only appear in their own
  * arrondissement. Cafés and beer have no price step, so every price matches.
+ * Favourites (top) jump to the front when the person is in their arrondissement.
  */
 export function search(q: Query): { list: Result[]; near: number } {
   const C = CATS[q.cat]
   const want = C.subs[q.sub] ?? []
   const dk = (o: Result) => (o.dist == null ? 0.9 : o.dist)
+  /** Favourites (top) come first when the person is in their arrondissement. */
+  const boost = (o: Venue) => (o.top && o.a === q.whereArr ? 0 : 1)
   const list: Result[] = VENUES.filter(
     (o) =>
       o.g.split(', ').includes(C.key) &&
@@ -130,7 +133,7 @@ export function search(q: Query): { list: Result[]; near: number } {
   )
     .map((o) => ({ ...o, dist: o.ll ? km(q.where, o.ll) : null }))
     .filter((o) => o.dist != null || o.a === q.whereArr)
-    .sort((a, b) => dk(a) - dk(b) || b.r - a.r || a.n.localeCompare(b.n))
+    .sort((a, b) => boost(a) - boost(b) || dk(a) - dk(b) || b.r - a.r || a.n.localeCompare(b.n))
   return { list, near: list.filter((o) => dk(o) <= MAX_KM).length }
 }
 
