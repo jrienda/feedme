@@ -1,5 +1,29 @@
 # Cambios semanales
 
+## 2026-12-11 · 1034 locales
+
+- Nuevo: **Potamos** (19e, 109 rue de Belleville, coordenadas: exacta) · Restaurante · [Le Fooding](https://lefooding.com/restaurants/potamos)
+- Nuevo: **Vilin** (20e, 32 rue Piat, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/vilin)
+- Nuevo: **Hélios** (20e, 1 rue Sorbier, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/helios)
+- Nuevo: **Cave Canaille** (11e, 100 rue Jean-Pierre-Timbaud, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/la-cave-canaille)
+- Nuevo: **Gare aux Vins** (12e, 26 bd Diderot, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/gare-aux-vins)
+- Nuevo: **Ici Même** (12e, 68 rue de Charenton, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/ici-meme)
+- Nuevo: **Pétillance** (9e, 19 rue Condorcet, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/petillance)
+- Nuevo: **Goûte** (2e, 8 rue Mandar, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/goute)
+- Nuevo: **Pépites** (6e, 36 rue de Buci, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/pepites)
+- Nuevo: **La Cave 120 Raspail** (6e, 120 bd Raspail, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/la-cave-120-raspail)
+- Nuevo: **Le 107 Bis** (17e, 107 bis av. de Saint-Ouen, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/le-107-bis)
+- Nuevo: **Chez Lui** (11e, 67 rue Saint-Maur, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/chez-lui)
+- Nuevo: **Les Flacons** (5e, 34 rue des Écoles, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/les-flacons)
+- Nuevo: **Element Terre** (10e, 32 rue d’Hauteville, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/element-terre-cave-vin-paris-10)
+- Nuevo: **La Cave de Belleville** (19e, 51 rue de Belleville, coordenadas: exacta) · Bar de vinos · [Le Fooding](https://lefooding.com/caves/la-cave-de-belleville)
+- Nueva mención: **Bittikesu** (4e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+- Nueva mención: **L'Espérance** (19e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+- Nueva mención: **Galaxy Bar** (11e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+- Nueva mención: **Maiya** (10e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+- Nueva mención: **Toy** (12e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+- Nueva mención: **Dents de Loup** (9e) · [Le Fooding](https://lefooding.com/la-creme-de-la-creme/le-palmares-du-guide-fooding-2027)
+
 ## 2026-12-04 · 1019 locales
 
 - Nuevo: **Yvonne** (11e, 49 rue Popincourt, coordenadas: exacta) · Bistró · [Gilles Pudlowski](https://www.gillespudlowski.com/431649/restaurants/paris-11e-les-plaisirs-dyvonne)
