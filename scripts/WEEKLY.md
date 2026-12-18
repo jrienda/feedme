@@ -24,6 +24,7 @@ Haz estas tareas además de la revisión normal. Cuando termines una, bórrala d
 - [ ] **Pasada completa de Le Fooding París.** Recorre todas las fichas de París en lefooding.com (restaurantes, bares, caves y commerces; las búsquedas tienen varias páginas) y compáralas con `src/data/venues.json`. Añade las que falten y encajen en los criterios de la sección 2. Incluye en `seen.json` cada ficha revisada. Si son muchas, reparte el trabajo en varias semanas: anota aquí hasta qué página llegaste.
   - Progreso (2026-12-04): restaurantes de París (`lefooding.com/recherche/restaurant/place/paris-8246`), páginas 1–25 de 25, hechas.
   - Progreso (2026-12-11): bares (`/recherche/bar/place/paris-8246`), páginas 1–5 de 5, hechas: ya estaban todos. Caves (`/recherche/cave/place/paris-8246`), páginas 1–5 de 5, hechas: añadidos los bares de vinos y caves à manger; las caves solo de venta para llevar se han dejado fuera. Pendiente: la ficha de La Cave à Michel (10e, no cargó) y la búsqueda de commerces.
+  - Progreso (2026-12-18): commerces filtro coffee shop (`/recherche/commerce/place/paris-8246/coffee-shop-17032`), páginas 1–3 de 3, hechas: añadidos 29 cafés. La ficha de La Cave à Michel (`/restaurants/restaurant-la-cave-a-michel-paris-3`) sigue sin cargar. Pendiente: el resto de commerces (boulangeries, pâtisseries; las épiceries, traiteurs y crèmeries de solo venta quedan fuera).
 
 ## 2. Qué entra
 
