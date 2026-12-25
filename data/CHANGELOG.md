@@ -1,5 +1,37 @@
 # Cambios semanales
 
+## 2026-12-25 · 1083 locales
+
+- Nuevo: **Calcifer** (3e, 41 rue Notre-Dame-de-Nazareth, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/calcifer)
+- Nuevo: **Eskal** (8e, 47 rue des Mathurins, coordenadas: exacta) · Cocina de autor · [Time Out](https://www.timeout.fr/paris/restaurants/eskal)
+- Nuevo: **Feel Ling La Table** (16e, 26 rue Freycinet, coordenadas: exacta) · Restaurante · [Time Out](https://www.timeout.fr/paris/restaurants/feel-ling-la-table)
+- Nuevo: **Amam Dacotan** (11e, 20 bd des Filles-du-Calvaire, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/amam-dacotan)
+- Nuevo: **Le Petit Grain** (20e, 7 rue Dénoyez, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/le-petit-grain)
+- Nuevo: **Carré Pain de Mie** (4e, 5 rue Rambuteau, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/carre-pain-de-mie)
+- Nuevo: **Pains Paris** (19e, 95 rue de Meaux, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/pains-paris)
+- Nuevo: **La Gambette à Pain** (20e, 86 av. Gambetta, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/la-gambette-a-pain)
+- Nuevo: **La Petite Alsacienne** (14e, 45 rue Raymond-Losserand, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/la-petite-alsacienne)
+- Nuevo: **La Table des Pains** (7e, 54 av. de La Bourdonnais, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/la-table-des-pains)
+- Nuevo: **Boulangerie Nouvelle** (11e, 8 rue Godefroy-Cavaignac, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/boulangerie-nouvelle)
+- Nuevo: **Bulle** (19e, 1 rue Meynadier, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/bulle)
+- Nuevo: **Manobaké** (11e, sin dirección, coordenadas: sin) · Panadería · [Le Fooding](https://lefooding.com/commerces/mano-bake)
+- Nuevo: **MieMie** (11e, 25 rue Sedaine, coordenadas: exacta) · Panadería · [Le Fooding](https://lefooding.com/commerces/miemie)
+- Nueva mención: **Vaisseau** (11e) · [Time Out](https://www.timeout.fr/paris/actualites/et-voici-le-meilleur-restaurant-de-paris-122126)
+- Nueva mención: **Mantra** (9e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Vivide** (18e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Patine** (11e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Acid Lactic** (11e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Dents de Loup** (9e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **La Joie** (11e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Occasion** (10e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Petit Vatel** (6e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Toy** (12e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Zostera** (16e) · [Time Out](https://www.timeout.fr/paris/actualites/ces-13-tables-font-leur-entree-dans-notre-classement-122126)
+- Nueva mención: **Le Dauphin** (11e) · [Le Fooding](https://lefooding.com/restaurants/restaurant-le-dauphin-chateaubriand-paris-11)
+- Nueva mención: **Fugue** (10e) · [Le Fooding](https://lefooding.com/restaurants/fugue)
+- Nueva mención: **Patine** (11e) · [Le Fooding](https://lefooding.com/restaurants/patine)
+- Nueva mención: **Casa Pregonda** (2e) · [Le Fooding](https://lefooding.com/restaurants/casa-pregonda)
+
 ## 2026-12-18 · 1069 locales
 
 - Nuevo: **Sanmao** (19e, 64 rue Rébeval, coordenadas: exacta) · Restaurante · [Le Fooding](https://lefooding.com/en/restaurants/362363-2)
