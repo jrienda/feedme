@@ -26,6 +26,7 @@ Haz estas tareas además de la revisión normal. Cuando termines una, bórrala d
   - Progreso (2026-12-11): bares (`/recherche/bar/place/paris-8246`), páginas 1–5 de 5, hechas: ya estaban todos. Caves (`/recherche/cave/place/paris-8246`), páginas 1–5 de 5, hechas: añadidos los bares de vinos y caves à manger; las caves solo de venta para llevar se han dejado fuera. Pendiente: la ficha de La Cave à Michel (10e, no cargó) y la búsqueda de commerces.
   - Progreso (2026-12-18): commerces filtro coffee shop (`/recherche/commerce/place/paris-8246/coffee-shop-17032`), páginas 1–3 de 3, hechas: añadidos 29 cafés. La ficha de La Cave à Michel (`/restaurants/restaurant-la-cave-a-michel-paris-3`) sigue sin cargar. Pendiente: el resto de commerces (boulangeries, pâtisseries; las épiceries, traiteurs y crèmeries de solo venta quedan fuera).
   - Progreso (2026-12-25): commerces filtro boulangerie (`/recherche/commerce/place/paris-8246/boulangerie-14920`), páginas 1–3 de 3, hechas: añadidas 11 panaderías; Tounette y Miyam (épiceries) quedan fuera. La ficha de La Cave à Michel no se reintentó. Pendiente: pâtisseries y el resto de commerces.
+  - Progreso (2027-01-01): commerces filtro pâtisserie (`/recherche/commerce/place/paris-8246/patisserie-14933`), páginas 1–2 de 2, hechas: añadidas Tapisserie (11e) y Pilo's (20e); las chocolaterías de venta (Plaq, Jacques Genin) quedan fuera. La ficha de La Cave à Michel no se reintentó. Pendiente: el resto de commerces (sin filtro de categoría).
 
 ## 2. Qué entra
 
